@@ -1,0 +1,34 @@
+export enum SystemRole {
+  ADMIN = 'ADMIN',
+  PROJECT_MANAGER = 'PROJECT_MANAGER',
+  TEAM_MEMBER = 'TEAM_MEMBER',
+}
+
+export enum ProjectStatus {
+  PLANNING = 'PLANNING',
+  ACTIVE = 'ACTIVE',
+  ON_HOLD = 'ON_HOLD',
+  COMPLETED = 'COMPLETED',
+  ARCHIVED = 'ARCHIVED',
+}
+
+export enum TaskStatus {
+  TODO = 'TODO',
+  IN_PROGRESS = 'IN_PROGRESS',
+  COMPLETED = 'COMPLETED',
+}
+
+export enum TaskPriority {
+  LOW = 'LOW',
+  MEDIUM = 'MEDIUM',
+  HIGH = 'HIGH',
+  URGENT = 'URGENT',
+}
+
+export enum NotificationType {
+  TASK_ASSIGNED = 'TASK_ASSIGNED',
+  DEADLINE_APPROACHING = 'DEADLINE_APPROACHING',
+  COMMENT_MENTION = 'COMMENT_MENTION',
+  COMMENT_ADDED = 'COMMENT_ADDED',
+  PROJECT_UPDATED = 'PROJECT_UPDATED',
+}

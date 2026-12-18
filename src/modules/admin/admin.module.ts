@@ -1,4 +1,9 @@
 import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { ActivityLog } from './entities/activity-log.entity.js';
 
-@Module({})
+@Module({
+    imports: [TypeOrmModule.forFeature([ActivityLog])],
+  exports: [TypeOrmModule],
+})
 export class AdminModule {}
