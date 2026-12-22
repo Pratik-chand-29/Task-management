@@ -9,7 +9,10 @@ export class Otp {
   email: string;
 
   @Column()
-  code: string;
+  codeHash: string;
+
+  @Column({default: 0})
+  attempts: number;
 
   @Column({ type: 'timestamp' })
   expiresAt: Date;

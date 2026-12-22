@@ -17,10 +17,6 @@ export class RegisterDto {
   @MinLength(6)
   password: string;
 
-  @ApiProperty({ enum: SystemRole, default: SystemRole.TEAM_MEMBER, required: false })
-  @IsEnum(SystemRole)
-  @IsOptional()
-  role?: SystemRole;
 }
 
 export class LoginDto {
