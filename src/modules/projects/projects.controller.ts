@@ -1,0 +1,61 @@
+import {
+Body,
+Controller,
+Delete,
+Get,
+Param,
+ParseUUIDPipe,
+Patch,
+Post,
+} from '@nestjs/common';
+import { ProjectsService } from './projects.service.js';
+import { CreateProjectDto } from './dto/create-project.dto.js';
+import { UpdateProjectDto } from './dto/update-project.dto.js';
+import { ChangeProjectStatusDto } from './dto/project-status.dto.js';
+
+@Controller('projects')
+export class ProjectsController {
+constructor(
+private readonly projectsService: ProjectsService,
+) {}
+// POST /api/v1/projects
+@Post()
+create(@Body() dto: CreateProjectDto) {
+return this.projectsService.create(dto);
+}
+// GET /api/v1/projects
+@Get()
+findAll() {
+return this.projectsService.findAll();
+}
+// GET /api/v1/projects/:id
+@Get(':id')
+findOne(@Param('id', ParseUUIDPipe) id: string) {
+return this.projectsService.findOne(id);
+}
+// PATCH /api/v1/projects/:id
+@Patch(':id')
+update(
+@Param('id', ParseUUIDPipe) id: string,
+@Body() dto: UpdateProjectDto,
+) {
+return this.projectsService.update(id, dto);
+}
+// DELETE /api/v1/projects/:id
+@Delete(':id')
+async remove(@Param('id', ParseUUIDPipe) id: string) {
+await this.projectsService.remove(id);
+return {
+message: 'Project deleted successfully',
+};
+}
+
+
+//Patch/api/v1/projects/:id/status
+@Patch(':id/status')
+updateStatus(
+    @Param('id',ParseUUIDPipe) id:string,@Body()dto:ChangeProjectStatusDto
+){
+    return this.projectsService.updateStatus(id,dto.status);
+}
+}
