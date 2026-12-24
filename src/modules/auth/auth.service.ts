@@ -124,11 +124,9 @@ export class AuthService{
         });
 
         await this.otpRepo.save(otp);
-
         if (process.env.NODE_ENV !== 'production') {
             console.log(`[DEV OTP] Password reset OTP for ${email}: ${plainCode}`);
         }
-
         return { message: 'If that email exists, an OTP has been sent' };
     }
 
@@ -161,13 +159,10 @@ async resetPassword(dto: ResetPasswordDto) {
             'Too many failed attempts. Please request a new OTP.',
         );
         }
-
         throw new BadRequestException('Invalid or expired OTP');
     }
 
-
     await this.otpRepo.update(otpRecord.id, { isUsed: true });
-
 
     const hashedPassword = await bcrypt.hash(dto.newPassword, 10);
     await this.userRepo.update({ email }, { passwordHash: hashedPassword, refreshTokenHash:null as any });

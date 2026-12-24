@@ -42,6 +42,6 @@ import { ReportsModule } from './modules/reports/reports.module.js';
     NotificationsModule,
     ReportsModule,
   ],
-  // providers: [AuthService],
+  providers: [],
 })
 export class AppModule {}
