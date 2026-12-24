@@ -11,8 +11,7 @@ import { TasksModule } from './modules/tasks/tasks.module.js';
 import { CommentsModule } from './modules/comments/comments.module.js';
 import { NotificationsModule } from './modules/notifications/notifications.module.js';
 import { ReportsModule } from './modules/reports/reports.module.js';
-import { AuthService } from './src/auth/auth/auth.service.js';
-import { AuthService } from './auth/modules/auth/auth.service.js';
+
 
 @Module({
   imports: [
@@ -43,6 +42,6 @@ import { AuthService } from './auth/modules/auth/auth.service.js';
     NotificationsModule,
     ReportsModule,
   ],
-  providers: [AuthService],
+  // providers: [AuthService],
 })
 export class AppModule {}
