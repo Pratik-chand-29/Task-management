@@ -13,30 +13,30 @@ export class TaskQueryDto {
     @IsEnum(TaskPriority)
     priority?: TaskPriority;
 
-    @IsOptional() 
+    @IsOptional()
     @IsUUID()
     assigneeId?: string;
 
-    @IsOptional() 
-    @IsString() 
+    @IsOptional()
+    @IsString()
     @MaxLength(100)
     category?: string;
 
-    @IsOptional() 
-    @IsString() 
+    @IsOptional()
+    @IsString()
     @MaxLength(50)
     label?: string;
 
-    @IsOptional() 
-    @IsString() 
+    @IsOptional()
+    @IsString()
     @MaxLength(100)
     search?: string;
 
-    @IsOptional() 
+    @IsOptional()
     @IsDateString()
     dueFrom?: string;
 
-    @IsOptional() 
+    @IsOptional()
     @IsDateString()
     dueTo?: string;
 
@@ -45,16 +45,21 @@ export class TaskQueryDto {
     @IsBoolean()
     overdue?: boolean;
 
-    @Type(() => Number) 
-    @IsInt() 
+    @Type(() => Number)
+    @IsInt()
     @Min(1)
     page: number = 1;
 
-    @Type(() => Number) 
-    @IsInt() 
-    @Min(1) 
+    @Type(() => Number)
+    @IsInt()
+    @Min(1)
     @Max(100)
     limit: number = 20;
+
+    @IsOptional()
+    @Transform(({ value }) => (value === 'true' ? true : value === 'false' ? false : value))
+    @IsBoolean()
+    includeSubtasks?: boolean;
 
     @IsIn(TASK_SORT_FIELDS)
     sortBy: (typeof TASK_SORT_FIELDS)[number] = 'createdAt';

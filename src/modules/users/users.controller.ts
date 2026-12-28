@@ -57,7 +57,7 @@ export class UsersController{
     @Patch(':id/role')
     @Roles(SystemRole.ADMIN)
     @ApiOperation({summary:'Update an user role(ADMIN ONLY)'})
-    updateRole(@Param(':id',ParseUUIDPipe) id:string, @CurrentUser('sub')adminId: string, @Body() dto:UpdateUserRoleDto){
+    updateRole(@Param('id',ParseUUIDPipe) id:string, @CurrentUser('sub')adminId: string, @Body() dto:UpdateUserRoleDto){
         return this.usersService.updateUserRole(id,adminId,dto);
     }
 
