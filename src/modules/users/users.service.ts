@@ -46,7 +46,7 @@ export class UsersService implements OnModuleInit{
             isActive: true,
         });
 
-        this.userRepo.save(admin);
+        await this.userRepo.save(admin);
         
         this.logger.log(`Initial admin user seeded.Email:${email}`);
     }
@@ -113,7 +113,7 @@ export class UsersService implements OnModuleInit{
         const qb = this.userRepo.createQueryBuilder('user').orderBy('user.createdAt','DESC');
 
         if(search){
-            qb.andWhere('LOWER(user.fullName) LIKE :search OR LOWER(user.email LIKE :search', {search: `%${search.toLowerCase().trim()}%` });
+            qb.andWhere(('LOWER(user.fullName) LIKE :search OR LOWER(user.email) LIKE :search'), {search: `%${search.toLowerCase().trim()}%` });
         }
         if (role) {
             qb.andWhere('user.role = :role', { role });
