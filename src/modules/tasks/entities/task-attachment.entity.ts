@@ -19,7 +19,8 @@ export class TaskAttachment {
   fileName: string;
 
   @Column()
-  fileUrl: string;
+  storagePath: string;
+  // fileUrl: string;
 
   @Column({ nullable: true })
   fileType: string;
