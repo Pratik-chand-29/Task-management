@@ -17,21 +17,21 @@ export class ActivityLog {
   id: string;
 
   @Column({ nullable: true })
-  actorId: string;
+  actorId: string | null;
 
   @ManyToOne('User', { onDelete: 'SET NULL' })
   @JoinColumn({ name: 'actorId' })
   actor: Relation<User>;
 
   @Column({ nullable: true })
-  projectId: string;
+  projectId: string | null;
 
   @ManyToOne('Project', { onDelete: 'CASCADE', nullable: true })
   @JoinColumn({ name: 'projectId' })
   project: Relation<Project>;
 
   @Column({ nullable: true })
-  taskId: string;
+  taskId: string| null;
 
   @ManyToOne('Task', { onDelete: 'CASCADE', nullable: true })
   @JoinColumn({ name: 'taskId' })
@@ -41,7 +41,7 @@ export class ActivityLog {
   action: string;
 
   @Column({ type: 'jsonb', nullable: true })
-  details: Record<string, any>;
+  details: Record<string, any> | null;
 
   @CreateDateColumn()
   createdAt: Date;
