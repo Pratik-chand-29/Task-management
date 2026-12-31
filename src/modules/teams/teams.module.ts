@@ -8,6 +8,7 @@ import { ActivityLog } from '../admin/entities/activity-log.entity.js';
 
 import { TeamsService } from './teams.service.js';
 import { TeamsController } from './teams.controller.js';
+import { Task } from '../tasks/entities/task.entity.js';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { TeamsController } from './teams.controller.js';
       Project,
       User,
       ActivityLog,
+      Task,
     ]),
   ],
   controllers: [TeamsController],
