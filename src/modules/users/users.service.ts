@@ -5,6 +5,7 @@ import { BadRequestException, Injectable, Logger, NotFoundException, OnModuleIni
 import { ChangePasswordDto, UpdateProfileDto, UpdateUserRoleDto, UpdateUserStatusDto } from "./dto/users.dto.js";
 import * as bcrypt from 'bcrypt';
 import { SystemRole } from "../../common/enums/index.js";
+import { AdminService } from "../admin/admin.service.js";
 
 @Injectable()
 export class UsersService implements OnModuleInit{
@@ -13,7 +14,9 @@ export class UsersService implements OnModuleInit{
 
     constructor(
         @InjectRepository(User)
-        private readonly userRepo: Repository<User>
+        private readonly userRepo: Repository<User>,
+
+        private readonly adminService: AdminService
     ){}
 
     async onModuleInit() {
@@ -129,9 +132,21 @@ export class UsersService implements OnModuleInit{
             }
         }
         const user = await this.findUserById(targetUserId);
+        const initialRole = user.role;
         user.role = dto.role;
 
         const updated = await this.userRepo.save(user);
+
+        await this.adminService.logActivity({
+            actorId: adminId,
+            action: 'USER_ROLE_UPDATED',
+            details: {
+                targetUserId: user.id,
+                targetUserEmail: user.email,
+                previousRole: initialRole,
+                newRole: dto.role,
+            },
+        })
 
         return {
             message:`Role updated successfully to ${dto.role}`,
@@ -154,6 +169,15 @@ export class UsersService implements OnModuleInit{
         }
 
         const updated = await this.userRepo.save(user);
+
+        await this.adminService.logActivity({
+            actorId: adminId,
+            action: dto.isActive ? 'USER_ACTIVATED' : 'USER_DEACTIVATED',
+            details: {
+                targetUserId: user.id,
+                targetUserEmail: user.email,
+            },
+    });
 
         return {
             message:`user account has been ${dto.isActive? 'Activated': 'Deactivated'}`,

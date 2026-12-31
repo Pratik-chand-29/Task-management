@@ -13,6 +13,7 @@ import { NotificationsModule } from './modules/notifications/notifications.modul
 import { ReportsModule } from './modules/reports/reports.module.js';
 
 
+
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -43,5 +44,6 @@ import { ReportsModule } from './modules/reports/reports.module.js';
     ReportsModule,
   ],
   providers: [],
+  controllers: [],
 })
 export class AppModule {}

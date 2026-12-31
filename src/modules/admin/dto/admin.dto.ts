@@ -1,7 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
-  IsBoolean,
-  IsEnum,
   IsInt,
   IsOptional,
   IsString,
@@ -9,7 +7,6 @@ import {
   Min,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import { ProjectStatus } from '../../../common/enums/index.js';
 
 export class AdminPaginationQueryDto {
   @ApiPropertyOptional({ default: 1, minimum: 1 })
@@ -55,3 +52,5 @@ export class AssignProjectManagerDto {
   @IsUUID()
   projectManagerId: string;
 }
+
+
